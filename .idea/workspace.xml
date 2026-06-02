@@ -4,8 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Добавлен модуль views.py с набором функций для веб интерфейса">
-      <change afterPath="$PROJECT_DIR$/src/services.py" afterDir="false" />
+    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения">
+      <change afterPath="$PROJECT_DIR$/tests/test_services.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -104,7 +104,15 @@
       <option name="project" value="LOCAL" />
       <updated>1780408189503</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения">
+      <option name="closed" value="true" />
+      <created>1780412317978</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1780412317978</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -133,6 +141,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="Начало проекта. Скопированы прошлые наработки, настроены зависимости" />
     <MESSAGE value="Добавлен модуль views.py с набором функций для веб интерфейса" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавлен модуль views.py с набором функций для веб интерфейса" />
+    <MESSAGE value="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения" />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения" />
   </component>
 </project>
