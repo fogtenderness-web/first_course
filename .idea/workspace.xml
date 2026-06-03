@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Исправлены ошибки после вызова линтеров black и isort">
+    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Исправлены ошибки в тестах">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/services.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/services.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_bank_processing.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_bank_processing.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_main.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_reports.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_reports.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test_services.py" beforeDir="false" afterPath="$PROJECT_DIR$/tests/test_services.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -55,13 +50,13 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;settings.sync&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "feature/maximus",
+    "settings.editor.selected.configurable": "settings.sync"
   }
-}</component>
+}]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
@@ -158,7 +153,15 @@
       <option name="project" value="LOCAL" />
       <updated>1780495828464</updated>
     </task>
-    <option name="localTasksCounter" value="11" />
+    <task id="LOCAL-00011" summary="Исправлены ошибки в тестах">
+      <option name="closed" value="true" />
+      <created>1780502854973</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1780502854973</updated>
+    </task>
+    <option name="localTasksCounter" value="12" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -172,7 +175,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="HEAD" />
+                        <option value="origin/feature/maximus" />
                       </list>
                     </value>
                   </entry>
@@ -192,6 +195,7 @@
     <MESSAGE value="Добавлены тесты для нового модуля" />
     <MESSAGE value="Добавлен gitignore" />
     <MESSAGE value="Исправлены ошибки после вызова линтеров black и isort" />
-    <option name="LAST_COMMIT_MESSAGE" value="Исправлены ошибки после вызова линтеров black и isort" />
+    <MESSAGE value="Исправлены ошибки в тестах" />
+    <option name="LAST_COMMIT_MESSAGE" value="Исправлены ошибки в тестах" />
   </component>
 </project>
