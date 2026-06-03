@@ -4,8 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения">
-      <change afterPath="$PROJECT_DIR$/tests/test_services.py" afterDir="false" />
+    <list default="true" id="34743bdc-bb5e-4b2c-8a84-3ba1e1ee9426" name="Changes" comment="Добавлены тесты для нового модуля">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -112,7 +111,23 @@
       <option name="project" value="LOCAL" />
       <updated>1780412317978</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Добавлен модуль генерации отчётов с декоратором сохранения в JSON">
+      <option name="closed" value="true" />
+      <created>1780413609046</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1780413609046</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Добавлены тесты для нового модуля">
+      <option name="closed" value="true" />
+      <created>1780413661235</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1780413661235</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -142,6 +157,8 @@
     <MESSAGE value="Начало проекта. Скопированы прошлые наработки, настроены зависимости" />
     <MESSAGE value="Добавлен модуль views.py с набором функций для веб интерфейса" />
     <MESSAGE value="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения" />
-    <option name="LAST_COMMIT_MESSAGE" value="Добавлен новый модуль src/services.py, реализующий бизнес-сервисы для банковского аналитического приложения" />
+    <MESSAGE value="Добавлен модуль генерации отчётов с декоратором сохранения в JSON" />
+    <MESSAGE value="Добавлены тесты для нового модуля" />
+    <option name="LAST_COMMIT_MESSAGE" value="Добавлены тесты для нового модуля" />
   </component>
 </project>
