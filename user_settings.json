@@ -1,0 +1,9 @@
+{
+  "user_currencies": ["USD", "EUR"],
+  "user_stocks": ["AAPL", "AMZN", "GOOGL", "MSFT", "TSLA"],
+  "cashback_categories": {
+      "Перевод организации": 2,
+      "Перевод со счета на счет": 1,
+      "Открытие вклада": 5
+  }
+}

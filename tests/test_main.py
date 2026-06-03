@@ -48,9 +48,12 @@ class TestMain:
         mock_print,
     ):
         mock_input.side_effect = [
-            "1", "data/valid.json",
+            "1",
+            "data/valid.json",
             "EXECUTED",
-            "нет", "нет", "нет"
+            "нет",
+            "нет",
+            "нет",
         ]
         mock_load.return_value = [{"id": 1, "state": "EXECUTED"}]
         tx = {
@@ -62,7 +65,9 @@ class TestMain:
         }
         mock_filter.return_value = [tx]
         mock_get_date.return_value = "01.01.2021"
-        mock_mask_card.side_effect = lambda x: "Visa 1234 56** **** 5678" if "Visa" in x else "Счет **7890"
+        mock_mask_card.side_effect = lambda x: (
+            "Visa 1234 56** **** 5678" if "Visa" in x else "Счет **7890"
+        )
         main()
         mock_load.assert_called_once_with("data/valid.json")
         mock_filter.assert_called_once()
@@ -78,11 +83,17 @@ class TestMain:
     @patch("src.main.load_transactions")
     @patch("src.main.filter_by_state")
     @patch("src.main.sort_by_date")
-    def test_status_invalid_loop(self, mock_sort, mock_filter, mock_load, mock_input, mock_print):
+    def test_status_invalid_loop(
+        self, mock_sort, mock_filter, mock_load, mock_input, mock_print
+    ):
         mock_input.side_effect = [
-            "1", "data/valid.json",
-            "test", "CANCELED",
-            "нет", "нет", "нет"
+            "1",
+            "data/valid.json",
+            "test",
+            "CANCELED",
+            "нет",
+            "нет",
+            "нет",
         ]
         mock_load.return_value = [{"id": 1, "state": "CANCELED"}]
         mock_filter.return_value = [{"id": 1, "state": "CANCELED"}]
@@ -97,12 +108,17 @@ class TestMain:
     @patch("src.main.load_transactions")
     @patch("src.main.filter_by_state")
     @patch("src.main.sort_by_date")
-    def test_sort_by_date_descending(self, mock_sort, mock_filter, mock_load, mock_input, mock_print):
+    def test_sort_by_date_descending(
+        self, mock_sort, mock_filter, mock_load, mock_input, mock_print
+    ):
         mock_input.side_effect = [
-            "1", "data/valid.json",
+            "1",
+            "data/valid.json",
             "EXECUTED",
-            "да", "убыванию",
-            "нет", "нет"
+            "да",
+            "убыванию",
+            "нет",
+            "нет",
         ]
         mock_load.return_value = [{"id": 1}]
         mock_filter.return_value = [{"id": 1}]
@@ -117,12 +133,17 @@ class TestMain:
     @patch("src.main.load_transactions")
     @patch("src.main.filter_by_state")
     @patch("src.main.search_transactions")
-    def test_filter_by_word(self, mock_search, mock_filter, mock_load, mock_input, mock_print):
+    def test_filter_by_word(
+        self, mock_search, mock_filter, mock_load, mock_input, mock_print
+    ):
         mock_input.side_effect = [
-            "1", "data/valid.json",
+            "1",
+            "data/valid.json",
             "EXECUTED",
-            "нет", "нет",
-            "да", "перевод"
+            "нет",
+            "нет",
+            "да",
+            "перевод",
         ]
         mock_load.return_value = [{"id": 1, "description": "Перевод организации"}]
         mock_filter.return_value = [{"id": 1, "description": "Перевод организации"}]
@@ -138,9 +159,12 @@ class TestMain:
     @patch("src.main.filter_by_state")
     def test_empty_result(self, mock_filter, mock_load, mock_input, mock_print):
         mock_input.side_effect = [
-            "1", "data/valid.json",
+            "1",
+            "data/valid.json",
             "EXECUTED",
-            "нет", "нет", "нет"
+            "нет",
+            "нет",
+            "нет",
         ]
         mock_load.return_value = [{"id": 1, "state": "EXECUTED"}]
         mock_filter.return_value = []
@@ -154,11 +178,7 @@ class TestMain:
     @patch("src.main.read_csv")
     @patch("src.main.filter_by_state")
     def test_csv_source(self, mock_filter, mock_read_csv, mock_input, mock_print):
-        mock_input.side_effect = [
-            "2", "data/test.csv",
-            "EXECUTED",
-            "нет", "нет", "нет"
-        ]
+        mock_input.side_effect = ["2", "data/test.csv", "EXECUTED", "нет", "нет", "нет"]
         mock_read_csv.return_value = [{"id": 1}]
         mock_filter.return_value = [{"id": 1}]
         main()
@@ -170,9 +190,12 @@ class TestMain:
     @patch("src.main.filter_by_state")
     def test_xlsx_source(self, mock_filter, mock_read_xlsx, mock_input, mock_print):
         mock_input.side_effect = [
-            "3", "data/test.xlsx",
+            "3",
+            "data/test.xlsx",
             "EXECUTED",
-            "нет", "нет", "нет"
+            "нет",
+            "нет",
+            "нет",
         ]
         mock_read_xlsx.return_value = [{"id": 1}]
         mock_filter.return_value = [{"id": 1}]
@@ -185,11 +208,12 @@ class TestMain:
     @patch("src.main.filter_by_state")
     def test_rub_filter(self, mock_filter, mock_load, mock_input, mock_print):
         mock_input.side_effect = [
-            "1", "data/valid.json",
+            "1",
+            "data/valid.json",
             "EXECUTED",
             "нет",
             "да",
-            "нет"
+            "нет",
         ]
         mock_load.return_value = [
             {"id": 1, "operationAmount": {"currency": {"code": "RUB"}}},
@@ -197,4 +221,7 @@ class TestMain:
         ]
         mock_filter.return_value = mock_load.return_value.copy()
         main()
-        assert any("Всего банковских операций в выборке: 1" in str(call) for call in mock_print.call_args_list)
+        assert any(
+            "Всего банковских операций в выборке: 1" in str(call)
+            for call in mock_print.call_args_list
+        )

@@ -4,20 +4,21 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.readers import read_csv, read_xlsx
+from src.readers import read_csv
+from src.readers import read_xlsx
 
 
 class TestReadCSV:
     def test_valid_csv(self):
         """Чтение корректного CSV-файла (разделитель ;)"""
-        data = pd.DataFrame({
-            "id": [1, 2],
-            "amount": [100.50, 200.75],
-            "currency": ["USD", "EUR"]
-        })
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.csv', delete=False, encoding='utf-8') as tmp:
+        data = pd.DataFrame(
+            {"id": [1, 2], "amount": [100.50, 200.75], "currency": ["USD", "EUR"]}
+        )
+        with tempfile.NamedTemporaryFile(
+            mode="w", suffix=".csv", delete=False, encoding="utf-8"
+        ) as tmp:
             tmp_path = tmp.name
-        data.to_csv(tmp_path, sep=';', index=False, encoding='utf-8')
+        data.to_csv(tmp_path, sep=";", index=False, encoding="utf-8")
         result = read_csv(tmp_path)
         assert len(result) == 2
         assert result[0] == {"id": "1", "amount": "100.5", "currency": "USD"}
@@ -29,7 +30,7 @@ class TestReadCSV:
         assert result == []
 
     def test_empty_file(self):
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.csv', delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False) as tmp:
             tmp_path = tmp.name
         # Файл пустой
         result = read_csv(tmp_path)
@@ -38,25 +39,23 @@ class TestReadCSV:
 
     def test_only_headers(self):
         data = pd.DataFrame(columns=["id", "amount", "currency"])
-        with tempfile.NamedTemporaryFile(mode='w', suffix='.csv', delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(mode="w", suffix=".csv", delete=False) as tmp:
             tmp_path = tmp.name
-        data.to_csv(tmp_path, sep=';', index=False, encoding='utf-8')
+        data.to_csv(tmp_path, sep=";", index=False, encoding="utf-8")
         result = read_csv(tmp_path)
-        assert result == []   # нет строк данных
+        assert result == []  # нет строк данных
         Path(tmp_path).unlink()
 
 
 class TestReadXLSX:
     def test_valid_xlsx(self):
         """Чтение корректного XLSX-файла"""
-        data = pd.DataFrame({
-            "id": [1, 2],
-            "amount": [100.50, 200.75],
-            "currency": ["USD", "EUR"]
-        })
-        with tempfile.NamedTemporaryFile(suffix='.xlsx', delete=False) as tmp:
+        data = pd.DataFrame(
+            {"id": [1, 2], "amount": [100.50, 200.75], "currency": ["USD", "EUR"]}
+        )
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
             tmp_path = tmp.name
-        data.to_excel(tmp_path, index=False, engine='openpyxl')
+        data.to_excel(tmp_path, index=False, engine="openpyxl")
         result = read_xlsx(tmp_path)
         assert len(result) == 2
         # pandas читает числа как int/float, но мы в функции преобразовали в строки (dtype=str)
@@ -70,10 +69,10 @@ class TestReadXLSX:
         assert result == []
 
     def test_empty_file(self):
-        with tempfile.NamedTemporaryFile(suffix='.xlsx', delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
             tmp_path = tmp.name
         # Создаём пустой файл (без листов)
-        with open(tmp_path, 'wb'):
+        with open(tmp_path, "wb"):
             pass
         result = read_xlsx(tmp_path)
         assert result == []
@@ -81,9 +80,9 @@ class TestReadXLSX:
 
     def test_only_headers(self):
         data = pd.DataFrame(columns=["id", "amount", "currency"])
-        with tempfile.NamedTemporaryFile(suffix='.xlsx', delete=False) as tmp:
+        with tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False) as tmp:
             tmp_path = tmp.name
-        data.to_excel(tmp_path, index=False, engine='openpyxl')
+        data.to_excel(tmp_path, index=False, engine="openpyxl")
         result = read_xlsx(tmp_path)
         assert result == []
         Path(tmp_path).unlink()

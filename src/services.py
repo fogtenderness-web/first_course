@@ -7,39 +7,53 @@
 - Поиск переводов физическим лицам
 """
 
-import re
-import json
 import logging
-from datetime import datetime
-from typing import List, Dict, Any, Callable
+import re
 from collections import defaultdict
+from datetime import datetime
+from typing import Any
+from typing import Dict
+from typing import List
 
 # Настройка логгера
 logger = logging.getLogger("services")
 logger.setLevel(logging.INFO)
 if not logger.handlers:
     ch = logging.StreamHandler()
-    ch.setFormatter(logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s'))
+    ch.setFormatter(
+        logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
+    )
     logger.addHandler(ch)
 
 
 # ---------------------- Вспомогательные функции ----------------------
-def _filter_by_month(transactions: List[Dict[str, Any]], year: int, month: int) -> List[Dict[str, Any]]:
+def _filter_by_month(
+    transactions: List[Dict[str, Any]], year: int, month: int
+) -> List[Dict[str, Any]]:
     """Возвращает транзакции за указанный год и месяц."""
+
     def _is_in_month(tx):
         date_str = tx.get("date", "")
         try:
             dt = datetime.fromisoformat(date_str.split("T")[0])
             return dt.year == year and dt.month == month
-        except (ValueError, AttributeError):
+        except ValueError, AttributeError:
             return False
+
     return list(filter(_is_in_month, transactions))
 
 
 def _get_category(description: str) -> str:
     """Определяет категорию по описанию транзакции (упрощённая классификация)."""
     desc_lower = description.lower()
-    if any(word in desc_lower for word in ["перевод организации", "перевод со счета на счет", "перевод с карты на карту"]):
+    if any(
+        word in desc_lower
+        for word in [
+            "перевод организации",
+            "перевод со счета на счет",
+            "перевод с карты на карту",
+        ]
+    ):
         return "Переводы"
     if any(word in desc_lower for word in ["открытие вклада", "вклад"]):
         return "Вклады"
@@ -53,7 +67,9 @@ def _get_category(description: str) -> str:
 
 
 # ---------------------- 1. Выгодные категории повышенного кешбэка ----------------------
-def cashback_analysis(transactions: List[Dict[str, Any]], year: int, month: int) -> Dict[str, float]:
+def cashback_analysis(
+    transactions: List[Dict[str, Any]], year: int, month: int
+) -> Dict[str, float]:
     """
     Анализирует, сколько кешбэка можно заработать в указанном месяце по каждой категории.
     Кешбэк = сумма расходов в категории / 100 (1 рубль на каждые 100 рублей).
@@ -70,22 +86,26 @@ def cashback_analysis(transactions: List[Dict[str, Any]], year: int, month: int)
         amount_str = tx.get("operationAmount", {}).get("amount", "0")
         try:
             amount = float(amount_str)
-        except (ValueError, TypeError):
+        except ValueError, TypeError:
             continue
-        # Считаем только расходы (отрицательные суммы или специальное поле, упрощённо: если amount > 0 – расход? Лучше полагаться на знак)
-        # В наших данных суммы положительные, расход определяем по описанию. Упростим: считаем все операции, кроме "Поступления" и "Возвраты"
+        # Считаем только расходы
+        # В наших данных суммы положительные, расход определяем по описанию.
         category = _get_category(tx.get("description", ""))
         if category not in ["Поступления"]:
             expenses_by_category[category] += amount
 
     # Вычисляем кешбэк (1 рубль на каждые 100 рублей)
-    cashback = {cat: round(amount / 100, 2) for cat, amount in expenses_by_category.items()}
+    cashback = {
+        cat: round(amount / 100, 2) for cat, amount in expenses_by_category.items()
+    }
     logger.info(f"Анализ завершён, получено {len(cashback)} категорий")
     return cashback
 
 
 # ---------------------- 2. Инвесткопилка ----------------------
-def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) -> float:
+def investment_bank(
+    month: str, transactions: List[Dict[str, Any]], limit: int
+) -> float:
     """
     Рассчитывает сумму, накопленную в инвесткопилке за указанный месяц.
     month: строка формата 'YYYY-MM'
@@ -93,7 +113,7 @@ def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) 
     """
     logger.info(f"Расчёт инвесткопилки за {month} с округлением {limit}")
     try:
-        year, month_num = map(int, month.split('-'))
+        year, month_num = map(int, month.split("-"))
     except ValueError:
         logger.error(f"Неверный формат месяца: {month}")
         return 0.0
@@ -109,13 +129,13 @@ def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) 
             dt = datetime.fromisoformat(date_str.split("T")[0])
             if dt.year != year or dt.month != month_num:
                 return 0.0
-        except (ValueError, AttributeError):
+        except ValueError, AttributeError:
             return 0.0
         # Получаем сумму операции
         amount_str = tx.get("operationAmount", {}).get("amount", "0")
         try:
             amount = float(amount_str)
-        except (ValueError, TypeError):
+        except ValueError, TypeError:
             return 0.0
         # Округляем и считаем разницу
         rounded = _round_up(amount, limit)
@@ -127,14 +147,18 @@ def investment_bank(month: str, transactions: List[Dict[str, Any]], limit: int) 
 
 
 # ---------------------- 3. Простой поиск ----------------------
-def simple_search(transactions: List[Dict[str, Any]], search_query: str) -> List[Dict[str, Any]]:
+def simple_search(
+    transactions: List[Dict[str, Any]], search_query: str
+) -> List[Dict[str, Any]]:
     """Возвращает транзакции, содержащие search_query в описании или категории."""
     logger.info(f"Поиск по запросу '{search_query}'")
     query_lower = search_query.lower()
+
     def _matches(tx):
         desc = tx.get("description", "").lower()
         category = _get_category(tx.get("description", "")).lower()
         return query_lower in desc or query_lower in category
+
     result = list(filter(_matches, transactions))
     logger.info(f"Найдено {len(result)} транзакций")
     return result
@@ -148,14 +172,16 @@ def search_by_phone(transactions: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """
     logger.info("Поиск транзакций с телефонными номерами")
     # Регулярное выражение для мобильных номеров РФ: +7 (пробелы, дефисы, группы цифр)
-    phone_pattern = re.compile(r'\+7[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}')
+    phone_pattern = re.compile(
+        r"\+7[\s\-]?\(?\d{3}\)?[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}"
+    )
+
     def _has_phone(tx):
-        text = " ".join([
-            tx.get("description", ""),
-            tx.get("from", ""),
-            tx.get("to", "")
-        ])
+        text = " ".join(
+            [tx.get("description", ""), tx.get("from", ""), tx.get("to", "")]
+        )
         return bool(phone_pattern.search(text))
+
     result = list(filter(_has_phone, transactions))
     logger.info(f"Найдено {len(result)} транзакций с номерами")
     return result
@@ -170,13 +196,15 @@ def search_person_transfers(transactions: List[Dict[str, Any]]) -> List[Dict[str
     """
     logger.info("Поиск переводов физическим лицам")
     # Шаблон: слово (имя) + пробел + заглавная буква + точка
-    name_pattern = re.compile(r'\b[А-ЯЁ][а-яё]+\s+[А-ЯЁ]\.\b')
+    name_pattern = re.compile(r"\b[А-ЯЁ][а-яё]+\s+[А-ЯЁ]\.\b")
+
     def _is_person_transfer(tx):
         desc = tx.get("description", "")
         category = _get_category(desc)
         if category != "Переводы":
             return False
         return bool(name_pattern.search(desc))
+
     result = list(filter(_is_person_transfer, transactions))
     logger.info(f"Найдено {len(result)} переводов физлицам")
     return result

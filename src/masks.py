@@ -48,7 +48,7 @@ def get_mask_card_number(card_number: str) -> str:
     )
 
     # Разбиваем на блоки по 4 символа с пробелами
-    formatted = " ".join(masked[i : i + 4] for i in range(0, 16, 4))
+    formatted = " ".join(masked[i:i + 4] for i in range(0, 16, 4))
     logger.info(f"Результат: {formatted}")
     return formatted
 
@@ -68,6 +68,6 @@ def get_mask_account(account_number: str) -> str:
         logger.error(f"Некорректная длина: {len(digits)} цифр")
         raise ValueError("Номер счёта должен содержать 20 цифр")
     # Заменяем цифры, кроме последних 4, на две звёздочки
-    result = f'**{digits[-4:]}'
+    result = f"**{digits[-4:]}"
     logger.info(f"Результат: {result}")
     return result

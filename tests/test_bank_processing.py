@@ -1,9 +1,13 @@
 import pytest
 
-from src.masks import get_mask_account, get_mask_card_number
-from src.processing import (count_operations_by_category, filter_by_state,
-                            search_transactions, sort_by_date)
-from src.widget import get_date, mask_account_card
+from src.masks import get_mask_account
+from src.masks import get_mask_card_number
+from src.processing import count_operations_by_category
+from src.processing import filter_by_state
+from src.processing import search_transactions
+from src.processing import sort_by_date
+from src.widget import get_date
+from src.widget import mask_account_card
 
 # ========================
 # Тесты для processing.py
@@ -164,6 +168,8 @@ class TestCountOperationsByCategory:
         result = count_operations_by_category(tx, ["перевод"])
         # Считаем, что вхождение подстроки "перевод" есть
         assert result["перевод"] == 1
+
+
 # ========================
 # Тесты для masks.py
 # ========================

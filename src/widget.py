@@ -50,7 +50,7 @@ def mask_account_card(input_string: str) -> str:
         if len(digits) != 16:
             raise ValueError("Номер карты должен содержать 16 цифр")
         masked = digits[:6] + "******" + digits[-4:]
-        masked_number = " ".join(masked[i : i + 4] for i in range(0, 16, 4))
+        masked_number = " ".join(masked[i:i + 4] for i in range(0, 16, 4))
     else:  # is_account
         if len(digits) != 20:
             raise ValueError("Номер счёта должен содержать 20 цифр")

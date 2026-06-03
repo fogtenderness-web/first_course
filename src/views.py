@@ -1,22 +1,26 @@
-python
 """
 Модуль веб для банковского аналитического приложения.
 Содержит эндпоинты для получения транзакций, курсов валют, цен акций и других данных.
 """
 
 import json
-from datetime import datetime, date
-from typing import List, Dict, Any, Optional
+from datetime import date
+from datetime import datetime
 from pathlib import Path
+from typing import Any
+from typing import Dict
+from typing import List
+from typing import Optional
 
-import pandas as pd
 import requests
-from fastapi import FastAPI, Query
+from fastapi import FastAPI
+from fastapi import Query
+from src.processing import search_transactions
 
 # Импорты из других модулей проекта (старые наработки)
 from src.readers import read_xlsx
-from src.processing import search_transactions, count_operations_by_category
-from src.widget import get_date, mask_account_card
+from src.widget import get_date
+from src.widget import mask_account_card
 
 # Загрузка пользовательских настроек
 SETTINGS_PATH = Path(__file__).parent.parent / "user_settings.json"
@@ -67,7 +71,9 @@ def get_currency_rates() -> Dict[str, float]:
     API-ключ берётся из переменной окружения API_KEY.
     """
     import os
+
     from dotenv import load_dotenv
+
     load_dotenv()
     api_key = os.getenv("API_KEY")
     if not api_key:
@@ -96,7 +102,9 @@ def get_stock_prices() -> Dict[str, Optional[float]]:
     Используется бесплатное API Alpha Vantage
     """
     import os
+
     from dotenv import load_dotenv
+
     load_dotenv()
     api_key = os.getenv("ALPHA_VANTAGE_API_KEY")  # заведите отдельный ключ
     if not api_key:
@@ -106,11 +114,7 @@ def get_stock_prices() -> Dict[str, Optional[float]]:
     prices = {}
     base_url = "https://www.alphavantage.co/query"
     for stock in STOCKS:
-        params = {
-            "function": "GLOBAL_QUOTE",
-            "symbol": stock,
-            "apikey": api_key
-        }
+        params = {"function": "GLOBAL_QUOTE", "symbol": stock, "apikey": api_key}
         try:
             response = requests.get(base_url, params=params, timeout=5)
             response.raise_for_status()
@@ -135,7 +139,7 @@ def root():
 def get_transactions(
     date: str = Query(..., description="Дата в формате ДД.ММ.ГГГГ"),
     status: str = Query("EXECUTED", regex="^(EXECUTED|PENDING|CANCELED)$"),
-    search: str = ""
+    search: str = "",
 ) -> List[Dict[str, Any]]:
     """
     Возвращает список транзакций за период с начала месяца по указанную дату,
@@ -143,6 +147,7 @@ def get_transactions(
     """
     data = load_transactions_since_month_start(date)
     from src.processing import filter_by_state
+
     filtered = filter_by_state(data, status)
     if search:
         filtered = search_transactions(filtered, search)
@@ -176,7 +181,7 @@ def events() -> Dict[str, List[str]]:
     return {
         "events": [
             "Сегодня повышенный кешбэк на такси",
-            "Акция: 5% на супермаркеты по выходным"
+            "Акция: 5% на супермаркеты по выходным",
         ]
     }
 

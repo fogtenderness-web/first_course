@@ -1,6 +1,8 @@
 import re
 from datetime import datetime
-from typing import Any, Dict, List
+from typing import Any
+from typing import Dict
+from typing import List
 
 
 def filter_by_state(
@@ -41,7 +43,9 @@ def sort_by_date(
     return sorted(data, key=lambda item: parse_date(item["date"]), reverse=reverse)
 
 
-def search_transactions(transactions: List[Dict[str, Any]], search_string: str) -> List[Dict[str, Any]]:
+def search_transactions(
+    transactions: List[Dict[str, Any]], search_string: str
+) -> List[Dict[str, Any]]:
     """
     Выполняет поиск транзакций по описанию с использованием регулярного выражения.
 
@@ -60,7 +64,7 @@ def search_transactions(transactions: List[Dict[str, Any]], search_string: str) 
 
 
 def count_operations_by_category(
-        transactions: List[Dict[str, Any]], categories: List[str]
+    transactions: List[Dict[str, Any]], categories: List[str]
 ) -> Dict[str, int]:
     """
     Подсчитывает количество транзакций, относящихся к каждой категории.
