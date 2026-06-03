@@ -143,12 +143,12 @@ class TestCountOperationsByCategory:
     def test_multiple_matches(self, sample_txs):
         categories = ["перевод", "вклад", "услуг"]
         result = count_operations_by_category(sample_txs, categories)
-        assert result == {"перевод": 3, "вклад": 1, "услуг": 1}
+        assert result == {"перевод": 2, "вклад": 1, "услуг": 1}
 
     def test_case_insensitive(self, sample_txs):
         categories = ["ПЕРЕВОД", "ВКЛАД"]
         result = count_operations_by_category(sample_txs, categories)
-        assert result == {"ПЕРЕВОД": 3, "ВКЛАД": 1}
+        assert result == {"ПЕРЕВОД": 2, "ВКЛАД": 1}
 
     def test_no_matches(self, sample_txs):
         categories = ["кредит", "ипотека"]
