@@ -15,6 +15,7 @@ from typing import Optional
 import requests
 from fastapi import FastAPI
 from fastapi import Query
+
 from src.processing import search_transactions
 
 # Импорты из других модулей проекта (старые наработки)

@@ -135,15 +135,15 @@ class TestCountOperationsByCategory:
             {"id": 1, "description": "Перевод организации"},
             {"id": 2, "description": "Перевод со счета на счет"},
             {"id": 3, "description": "Открытие вклада"},
-            {"id": 4, "description": "Оплата услуг переводом"},
+            {"id": 4, "description": "Оплата услуг"},
             {"id": 5, "description": None},
             {"id": 6},
         ]
 
     def test_multiple_matches(self, sample_txs):
-        categories = ["перевод", "вклад", "услуги"]
+        categories = ["перевод", "вклад", "услуг"]
         result = count_operations_by_category(sample_txs, categories)
-        assert result == {"перевод": 3, "вклад": 1, "услуги": 1}
+        assert result == {"перевод": 3, "вклад": 1, "услуг": 1}
 
     def test_case_insensitive(self, sample_txs):
         categories = ["ПЕРЕВОД", "ВКЛАД"]

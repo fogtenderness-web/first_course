@@ -48,7 +48,7 @@ def get_mask_card_number(card_number: str) -> str:
     )
 
     # Разбиваем на блоки по 4 символа с пробелами
-    formatted = " ".join(masked[i:i + 4] for i in range(0, 16, 4))
+    formatted = " ".join(masked[i : i + 4] for i in range(0, 16, 4))
     logger.info(f"Результат: {formatted}")
     return formatted
 

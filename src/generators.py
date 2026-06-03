@@ -43,5 +43,5 @@ def card_number_generator(start: int, end: int) -> Iterator[str]:
     """
     for number in range(start, end + 1):
         card_str = f"{number:016d}"
-        formatted = " ".join(card_str[i:i + 4] for i in range(0, 16, 4))
+        formatted = " ".join(card_str[i : i + 4] for i in range(0, 16, 4))
         yield formatted
