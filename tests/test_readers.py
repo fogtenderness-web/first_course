@@ -1,12 +1,12 @@
 import tempfile
 from pathlib import Path
 
-import pandas as pd
 import pytest
 
 from src.readers import read_csv
 from src.readers import read_xlsx
 
+import pandas as pd
 
 class TestReadCSV:
     def test_valid_csv(self):

@@ -1,10 +1,9 @@
-import pandas as pd
 import pytest
 
 from src.reports import spending_by_category
 from src.reports import spending_by_weekday
 from src.reports import spending_by_workday
-
+import pandas as pd
 
 @pytest.fixture
 def sample_transactions_df():
