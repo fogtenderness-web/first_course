@@ -48,7 +48,7 @@ def get_transaction_amount_in_rub(transaction: Dict[str, Any]) -> float:
     logger.info(f"Обработка транзакции {tx_id}")
     try:
         amount = float(transaction.get("operationAmount", {}).get("amount", 0))
-    except ValueError, TypeError:
+    except (ValueError, TypeError):
         logger.error(f"Некорректная сумма в транзакции {tx_id}")
         amount = 0.0
     currency = (

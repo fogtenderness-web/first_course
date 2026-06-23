@@ -15,7 +15,6 @@ from pathlib import Path
 from typing import Any
 from typing import Callable
 from typing import Optional
-
 import pandas as pd
 
 # Настройка логгера

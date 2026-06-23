@@ -1,0 +1,10 @@
+[
+  {
+    "day_type": "weekend",
+    "avg_spending": 500.0
+  },
+  {
+    "day_type": "workday",
+    "avg_spending": 275.0
+  }
+]
